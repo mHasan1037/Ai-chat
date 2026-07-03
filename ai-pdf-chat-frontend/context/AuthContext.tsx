@@ -28,6 +28,7 @@ type AuthContextValue = {
   signup: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   forgotPassword: (email: string) => Promise<void>;
+  resetPassword: (token: string, password: string) => Promise<void>;
 };
 
 type AuthResponse = {
@@ -89,6 +90,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const resetPassword = useCallback(async (token: string, password: string) => {
+    await publicAuthRequest("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, password }),
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -98,8 +106,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signup,
       logout,
       forgotPassword,
+      resetPassword,
     }),
-    [forgotPassword, loading, login, logout, signup, user],
+    [forgotPassword, resetPassword, loading, login, logout, signup, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

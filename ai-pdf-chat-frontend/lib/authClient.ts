@@ -31,8 +31,8 @@ const readJson = async <T>(response: Response): Promise<T> => {
 
   if (!response.ok) {
     const message =
-      data && typeof data === "object" && "error" in data
-        ? String(data.error)
+      data && typeof data === "object" && ("error" in data || "message" in data)
+        ? String(data.error ?? data.message)
         : `Request failed with status ${response.status}`;
     throw new Error(message);
   }
