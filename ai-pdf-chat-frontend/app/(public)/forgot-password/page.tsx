@@ -20,6 +20,7 @@ export default function ForgotPasswordPage() {
     try {
       await forgotPassword(email);
       setSent(true);
+      setEmail("");
     } catch (authError) {
       setError(authError instanceof Error ? authError.message : "Could not start reset");
     } finally {
@@ -46,7 +47,7 @@ export default function ForgotPasswordPage() {
         </label>
         {sent ? (
           <p className="text-sm text-emerald-300">
-            If that email exists, a reset link would be sent.
+            An email with a reset link has been sent.
           </p>
         ) : null}
         {error ? <p className="text-sm text-red-300">{error}</p> : null}

@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  resetPassword,
   forgotPassword,
   login,
   logout,
@@ -17,5 +18,6 @@ router.post("/refresh", refresh);
 router.post("/logout", logout);
 router.get("/me", requireAuth, me);
 router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 
 export default router;
