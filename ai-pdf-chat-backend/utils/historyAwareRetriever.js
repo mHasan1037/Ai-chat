@@ -9,6 +9,7 @@ import { QdrantVectorStore } from "@langchain/qdrant";
 import { RunnableSequence } from "@langchain/core/runnables";
 import { StringOutputParser } from "@langchain/core/output_parsers";
 import { BgeRerankerCompressor } from "./bgeRerankerCompressor.js";
+import { CohereRerankerCompressor } from "./cohereRerankerCompressor.js";
 
 //createHistoryAwareRetriever 
 
@@ -42,7 +43,10 @@ export async function buildHistoryAwareRetriever(userId, chatId, topK = 4,  rera
     //     baseRetriever,
     // });
 
-    const compressor = new BgeRerankerCompressor({ topN: rerankTopN });
+    const compressor =
+      process.env.LOCAL_RERANK === "true"
+        ? new BgeRerankerCompressor({ topN: rerankTopN })
+        : new CohereRerankerCompressor({ topN: rerankTopN, minScore: 0.3 });
 
     const transformInputChain = async (input) => {
         if (!input.chat_history || input.chat_history.length === 0) {
