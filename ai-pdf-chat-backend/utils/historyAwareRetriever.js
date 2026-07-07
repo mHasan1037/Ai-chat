@@ -10,6 +10,7 @@ import { RunnableSequence } from "@langchain/core/runnables";
 import { StringOutputParser } from "@langchain/core/output_parsers";
 import { BgeRerankerCompressor } from "./bgeRerankerCompressor.js";
 import { CohereRerankerCompressor } from "./cohereRerankerCompressor.js";
+import { generateQueries, dedupeDocuments } from "./multiQueryRetriever.js";
 
 //createHistoryAwareRetriever 
 
@@ -58,13 +59,15 @@ export async function buildHistoryAwareRetriever(userId, chatId, topK = 4,  rera
 
 
     const retrievalChain = async (standaloneQuery) => {
-        const docs = await baseRetriever.invoke(standaloneQuery);
+        const queries = await generateQueries(standaloneQuery, llm);
+        const docLists = await Promise.all(queries.map(q => baseRetriever.invoke(q)));
+        const mergedDocs = dedupeDocuments(docLists);
         try{
-            return compressor.compressDocuments(docs, standaloneQuery);
+            return compressor.compressDocuments(mergedDocs, standaloneQuery);
         }catch(err){
             console.error("Error during document compression:", err);
             console.error("Reranking failed, falling back to base retrieval:", err);
-            return docs.slice(0, rerankTopN); 
+            return mergedDocs.slice(0, rerankTopN); 
         }
     };
 
