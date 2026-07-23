@@ -9,6 +9,7 @@ A full-stack AI-powered application that lets you upload PDF documents and chat 
 - 📄 **PDF Upload & Processing** — Upload one or more PDF files for ingestion
 - 🧠 **RAG Pipeline** — Chunks, embeds, and stores document content in a vector database
 - 💬 **Conversational Chat** — Ask questions and receive answers grounded in your documents
+- 💬 **Advanced retrieval pipeline** — Multi-query retrieval + a manual history-aware retriever (RunnableSequence) + BGE reranker (local, via transformers.js) with a Cohere API fallback
 - ⚙️ **Async Job Processing** — Background workers handle PDF processing via BullMQ queues
 - 🗄️ **Vector Search** — Semantic search powered by Qdrant vector store
 - ☁️ **Cloud Storage** — PDF files stored securely via Cloudinary
